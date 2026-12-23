@@ -1,15 +1,17 @@
 {
     "name": "laraxot/module_processing_fila5",
-    "description": "Generic processing module for the Laraxot ecosystem: machines, processing orders consuming and producing stock units, mass balance, lineage and upstream/downstream traceability.",
+    "description": "Modulo Processing per Laraxot: macchine e ordini di lavorazione con bilancio di massa, genealogia lotti e tracciabilità completa.",
     "keywords": [
-        "laraxot",
-        "laravel",
-        "filament",
-        "module_processing",
         "processing",
-        "lineage",
+        "manufacturing",
+        "mass-balance",
         "traceability",
-        "mass-balance"
+        "lineage",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
     ],
     "license": "MIT",
     "authors": [
@@ -69,5 +71,6 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "homepage": "https://github.com/laraxot/module_processing_fila5"
 }

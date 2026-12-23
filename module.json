@@ -1,8 +1,19 @@
 {
     "name": "Processing",
     "alias": "processing",
-    "description": "Lavorazioni generiche: macchine, ordini di lavorazione che consumano unità di magazzino e ne producono di nuove, bilancio di massa, genealogia e tracciabilità a monte e a valle",
-    "keywords": ["processing", "lineage", "traceability", "mass-balance"],
+    "description": "Modulo Processing per Laraxot: macchine e ordini di lavorazione con bilancio di massa, genealogia lotti e tracciabilità completa.",
+    "keywords": [
+        "processing",
+        "manufacturing",
+        "mass-balance",
+        "traceability",
+        "lineage",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "active": 1,
     "order": 40,
@@ -12,7 +23,10 @@
     ],
     "aliases": {},
     "files": [],
-    "requires": ["Xot", "Warehouse"],
+    "requires": [
+        "Xot",
+        "Warehouse"
+    ],
     "minimumCoreVersion": "10.0",
     "phpVersion": "^8.3"
 }

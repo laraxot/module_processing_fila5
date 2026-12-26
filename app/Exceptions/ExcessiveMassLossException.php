@@ -6,6 +6,7 @@ namespace Modules\Processing\Exceptions;
 
 use Modules\Processing\Datas\MassBalanceData;
 use Modules\Processing\Models\ProcessingOrder;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * La perdita di massa supera `processing.max_loss_pct`: la chiusura richiede `$force = true`.
@@ -25,8 +26,8 @@ final class ExcessiveMassLossException extends ProcessingException
         return new self(
             self::translated('excessive_loss', [
                 'code' => $order->code,
-                'loss_pct' => number_format($balance->lossPct, 2),
-                'max_loss_pct' => number_format($maxLossPct, 2),
+                'loss_pct' => app(FormatNumberAction::class)->execute($balance->lossPct, 2),
+                'max_loss_pct' => app(FormatNumberAction::class)->execute($maxLossPct, 2),
             ]),
             $balance,
             $maxLossPct,

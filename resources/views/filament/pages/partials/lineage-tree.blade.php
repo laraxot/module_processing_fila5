@@ -22,11 +22,11 @@ declare(strict_types=1);
                 >{{ $node->code }}</a>
 
                 <x-filament::badge color="gray">
-                    {{ number_format($node->attributedKg, 3, ',', '.') }} kg
+                    {{ app(\Modules\Xot\Actions\Number\FormatNumberAction::class)->kilograms($node->attributedKg) }}
                 </x-filament::badge>
 
                 <span class="text-gray-500 dark:text-gray-400">
-                    {{ number_format($node->cumulativeShare * 100, 2, ',', '.') }} %
+                    {{ app(\Modules\Xot\Actions\Number\FormatNumberAction::class)->execute($node->cumulativeShare * 100, 2) }} %
                 </span>
 
                 <a

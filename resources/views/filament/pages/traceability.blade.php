@@ -28,7 +28,7 @@ declare(strict_types=1);
         <x-filament::section icon="heroicon-o-cube">
             <x-slot name="heading">{{ $unit->code }}</x-slot>
             <x-slot name="description">
-                {{ $t('messages.unit_weight') }}: {{ number_format((float) $unit->net_weight_kg, 3, ',', '.') }} kg
+                {{ $t('messages.unit_weight') }}: {{ app(\Modules\Xot\Actions\Number\FormatNumberAction::class)->kilograms((float) $unit->net_weight_kg) }}
             </x-slot>
         </x-filament::section>
 

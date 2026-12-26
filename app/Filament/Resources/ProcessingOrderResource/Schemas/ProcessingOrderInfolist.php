@@ -8,6 +8,7 @@ use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Section;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceInfolist;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class ProcessingOrderInfolist extends XotBaseResourceInfolist
 {
@@ -36,10 +37,10 @@ class ProcessingOrderInfolist extends XotBaseResourceInfolist
                 ->columns(4)
                 ->columnSpanFull()
                 ->schema([
-                    TextEntry::make('input_kg')->numeric(3)->suffix(' kg'),
-                    TextEntry::make('output_kg')->numeric(3)->suffix(' kg'),
-                    TextEntry::make('loss_kg')->numeric(3)->suffix(' kg'),
-                    TextEntry::make('loss_pct')->numeric(2)->suffix(' %'),
+                    TextEntry::make('input_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    TextEntry::make('output_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    TextEntry::make('loss_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg'),
+                    TextEntry::make('loss_pct')->formatStateUsing(static fn (float|int|string $state): string => app(FormatNumberAction::class)->percentage($state, 2)),
                 ]),
         ];
     }

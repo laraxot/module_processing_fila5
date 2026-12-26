@@ -10,6 +10,7 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Modules\Processing\Filament\Actions\AddProcessingInputHeaderAction;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Input dell'ordine (unità consumate). Sola lettura: si aggiungono con "aggiungi input"
@@ -37,7 +38,7 @@ class InputsRelationManager extends XotBaseRelationManager
     {
         return [
             'stockUnit.code' => TextColumn::make('stockUnit.code'), // relazione cross-connessione: niente search/sort via join
-            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(3)->suffix(' kg')->sortable(),
+            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg')->sortable(),
             'consumed_at' => TextColumn::make('consumed_at')->dateTime()->sortable(),
         ];
     }

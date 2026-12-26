@@ -6,6 +6,7 @@ namespace Modules\Processing\Exceptions;
 
 use Modules\Processing\Models\ProcessingOrder;
 use Modules\Warehouse\Models\StockUnit;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Quantità o unità non valide per un input/output dell'ordine.
@@ -14,15 +15,15 @@ final class InvalidMaterialException extends ProcessingException
 {
     public static function nonPositiveQuantity(float $kg): self
     {
-        return new self(self::translated('non_positive_quantity', ['kg' => number_format($kg, 3)]));
+        return new self(self::translated('non_positive_quantity', ['kg' => app(FormatNumberAction::class)->execute($kg, FormatNumberAction::KG_MAX_DECIMALS)]));
     }
 
     public static function exceedsAvailable(StockUnit $unit, float $requestedKg, float $availableKg): self
     {
         return new self(self::translated('exceeds_available', [
             'code' => $unit->code,
-            'requested' => number_format($requestedKg, 3),
-            'available' => number_format($availableKg, 3),
+            'requested' => app(FormatNumberAction::class)->execute($requestedKg, FormatNumberAction::KG_MAX_DECIMALS),
+            'available' => app(FormatNumberAction::class)->execute($availableKg, FormatNumberAction::KG_MAX_DECIMALS),
         ]));
     }
 

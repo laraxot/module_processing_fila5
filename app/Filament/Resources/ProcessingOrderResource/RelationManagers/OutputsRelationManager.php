@@ -10,6 +10,7 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Modules\Processing\Filament\Actions\RegisterProcessingOutputHeaderAction;
 use Modules\Xot\Filament\Resources\RelationManagers\XotBaseRelationManager;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 /**
  * Output dell'ordine (unità prodotte). Sola lettura: si registrano con "registra output"
@@ -38,7 +39,7 @@ class OutputsRelationManager extends XotBaseRelationManager
         return [
             'stockUnit.code' => TextColumn::make('stockUnit.code'), // relazione cross-connessione: niente search/sort via join
             'kind' => TextColumn::make('kind')->badge()->sortable(),
-            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(3)->suffix(' kg')->sortable(),
+            'quantity_kg' => TextColumn::make('quantity_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->suffix(' kg')->sortable(),
             'produced_at' => TextColumn::make('produced_at')->dateTime()->sortable(),
         ];
     }

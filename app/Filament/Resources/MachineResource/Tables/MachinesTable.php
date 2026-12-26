@@ -15,6 +15,7 @@ use Filament\Tables\Filters\TernaryFilter;
 use Modules\Processing\Enums\MachineTypeEnum;
 use Modules\Processing\Models\Machine;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class MachinesTable extends XotBaseResourceTable
 {
@@ -32,7 +33,7 @@ class MachinesTable extends XotBaseResourceTable
             'code' => TextColumn::make('code')->searchable()->sortable(),
             'name' => TextColumn::make('name')->searchable()->sortable(),
             'type' => TextColumn::make('type')->badge()->sortable(),
-            'capacity_kg_h' => TextColumn::make('capacity_kg_h')->numeric(3)->sortable()->toggleable(),
+            'capacity_kg_h' => TextColumn::make('capacity_kg_h')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable()->toggleable(),
             'is_active' => IconColumn::make('is_active')->boolean()->sortable(),
             'updated_at' => TextColumn::make('updated_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];

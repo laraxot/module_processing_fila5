@@ -12,6 +12,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Modules\Processing\Enums\ProcessingOrderStatusEnum;
 use Modules\Processing\Models\ProcessingOrder;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Modules\Xot\Actions\Number\FormatNumberAction;
 
 class ProcessingOrdersTable extends XotBaseResourceTable
 {
@@ -33,9 +34,9 @@ class ProcessingOrdersTable extends XotBaseResourceTable
             'planned_at' => TextColumn::make('planned_at')->dateTime()->sortable()->toggleable(),
             'started_at' => TextColumn::make('started_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             'completed_at' => TextColumn::make('completed_at')->dateTime()->sortable()->toggleable(),
-            'input_kg' => TextColumn::make('input_kg')->numeric(3)->sortable()->toggleable(),
-            'output_kg' => TextColumn::make('output_kg')->numeric(3)->sortable()->toggleable(),
-            'loss_pct' => TextColumn::make('loss_pct')->numeric(2)->suffix(' %')->sortable()->toggleable(),
+            'input_kg' => TextColumn::make('input_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable()->toggleable(),
+            'output_kg' => TextColumn::make('output_kg')->numeric(maxDecimalPlaces: FormatNumberAction::KG_MAX_DECIMALS)->sortable()->toggleable(),
+            'loss_pct' => TextColumn::make('loss_pct')->formatStateUsing(static fn (float|int|string $state): string => app(FormatNumberAction::class)->percentage($state, 2))->sortable()->toggleable(),
         ];
     }
 

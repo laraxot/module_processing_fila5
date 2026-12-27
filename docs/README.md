@@ -103,6 +103,8 @@ e una chiamata Livewire diretta viene rifiutata.
 Il toggle "forza chiusura" compare solo a chi ha `forceComplete` (di norma il responsabile); una richiesta
 con `force = true` senza l'abilità viene rifiutata.
 
+- **Ricerca globale (`mod+k`):** ordini di lavorazione per codice, con macchina e stato. Test: `tests/Feature/ProcessingOrderGlobalSearchTest.php`; regole comuni in [Xot](../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale).
+
 ## Punti di estensione
 
 - `config('processing.max_loss_pct')` (default `15.0`): soglia di perdita oltre cui la chiusura richiede `$force`.
